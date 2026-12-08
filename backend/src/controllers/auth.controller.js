@@ -129,6 +129,8 @@ export const logoutUser = async (req , res)=>{
       })
       .json({ message: 'Logged out successfully' });
    } catch (error) {
-    return res.status(500).json({ message: 'Internal server error' });
+    return res.status(500).json({ 
+        success:false ,
+        message: 'Internal server error' });
    }
 }
