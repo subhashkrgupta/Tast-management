@@ -16,18 +16,16 @@ const useAuthStore = create((set)=>({
     register: async (userData)=>{
         set({isLoading:true ,error:null});
         try {
-            const response = await api.post('/auth/register',userData);
-            set({
-                user:response.data.user,
-                accessToken:response.data.accessToken,
-                isAuthenticated:true,
-                isLoading:false,
-
-            })
+            await api.post('/auth/register',userData);
+            set({isLoading:false});
             return true ;
         } catch (error) {
             set({
-                error:error.response?.data?.message || "Registration failed",
+                error:error.response?.data?.message || (
+                    error.request
+                        ? "Cannot connect to the backend. Check that the server is running."
+                        : error.message
+                ),
                 isLoading:false,
             })
             return false ;

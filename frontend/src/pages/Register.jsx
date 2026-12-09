@@ -24,7 +24,7 @@ const Register = () => {
     e.preventDefault(); // Page reload rokne ke liye
     const success = await register(formData);
     if (success) {
-      navigate('/dashboard');
+      navigate('/login');
     }
   };
 
@@ -86,7 +86,7 @@ const Register = () => {
                 type={showPassword ? 'text' : 'password'}
                 name="password"
                 required
-                minLength={6}
+                minLength={8}
                 value={formData.password}
                 onChange={handleChange}
                 placeholder="••••••••"
