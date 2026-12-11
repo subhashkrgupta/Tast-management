@@ -4,6 +4,7 @@ import Login from './pages/Login'
 import Register from './pages/Register'
 import useAuthStore from './store/useAuthStore'
 import Dashboard from './pages/Dashboard'
+import { SidebarProvider } from './components/ui/sidebar'
 
 const ProtectedRoute = ({children}) => {
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
@@ -19,7 +20,7 @@ function App() {
             <Route path='/login' element={<Login/>}/>
             <Route path='/register' element={<Register/>}/>
             <Route path='/dashboard' element={<ProtectedRoute>
-              <Dashboard/>
+             <SidebarProvider><Dashboard/></SidebarProvider> 
             </ProtectedRoute>}/>
         </Routes>
    </BrowserRouter>
